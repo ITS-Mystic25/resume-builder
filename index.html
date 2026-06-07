@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ResumeForge — Build Beautiful Resumes</title>
+<link rel="stylesheet" href="styles.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-mark">R</span>
+    <div>
+      <strong>ResumeForge</strong>
+      <small>Build any kind of resume in minutes</small>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <select id="templateSelect" title="Template">
+      <option value="modern">Modern</option>
+      <option value="classic">Classic</option>
+      <option value="minimal">Minimal</option>
+      <option value="creative">Creative</option>
+      <option value="tech">Tech / Developer</option>
+    </select>
+    <select id="colorSelect" title="Color">
+      <option value="#2563eb">Blue</option>
+      <option value="#0f766e">Teal</option>
+      <option value="#7c3aed">Purple</option>
+      <option value="#dc2626">Red</option>
+      <option value="#111827">Black</option>
+      <option value="#d97706">Amber</option>
+    </select>
+    <button class="btn btn-ghost" id="loadSampleBtn">Load Sample</button>
+    <button class="btn btn-ghost" id="resetBtn">Reset</button>
+    <button class="btn btn-ghost" id="saveBtn">Save</button>
+    <button class="btn btn-primary" id="printBtn">Download PDF</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============== FORM PANEL ============== -->
+  <aside class="form-panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="personal">Personal</button>
+      <button class="tab" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="experience">Experience</button>
+      <button class="tab" data-tab="education">Education</button>
+      <button class="tab" data-tab="skills">Skills</button>
+      <button class="tab" data-tab="projects">Projects</button>
+      <button class="tab" data-tab="extra">Extras</button>
+    </div>
+
+    <!-- PERSONAL -->
+    <section class="tab-pane active" data-pane="personal">
+      <h3>Personal Details</h3>
+      <div class="grid-2">
+        <label>Full Name<input type="text" data-field="name" placeholder="Jane Doe"></label>
+        <label>Job Title<input type="text" data-field="title" placeholder="Senior Product Designer"></label>
+        <label>Email<input type="email" data-field="email" placeholder="jane@example.com"></label>
+        <label>Phone<input type="text" data-field="phone" placeholder="+1 555 123 4567"></label>
+        <label>Location<input type="text" data-field="location" placeholder="San Francisco, CA"></label>
+        <label>Website<input type="text" data-field="website" placeholder="janedoe.com"></label>
+        <label>LinkedIn<input type="text" data-field="linkedin" placeholder="linkedin.com/in/jane"></label>
+        <label>GitHub<input type="text" data-field="github" placeholder="github.com/jane"></label>
+      </div>
+      <label>Photo URL (optional)<input type="text" data-field="photo" placeholder="https://..."></label>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="tab-pane" data-pane="summary">
+      <h3>Professional Summary</h3>
+      <label>Tell the recruiter who you are<textarea rows="6" data-field="summary" placeholder="A brief professional summary..."></textarea></label>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="tab-pane" data-pane="experience">
+      <div class="pane-head"><h3>Work Experience</h3><button class="btn-add" data-add="experience">+ Add</button></div>
+      <div class="repeater" id="experienceList"></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="tab-pane" data-pane="education">
+      <div class="pane-head"><h3>Education</h3><button class="btn-add" data-add="education">+ Add</button></div>
+      <div class="repeater" id="educationList"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="tab-pane" data-pane="skills">
+      <h3>Skills</h3>
+      <label>Enter comma-separated skills<textarea rows="4" data-field="skills" placeholder="Figma, Sketch, HTML, CSS, JavaScript, Leadership"></textarea></label>
+      <h3 style="margin-top:24px">Languages</h3>
+      <label>Comma-separated<textarea rows="3" data-field="languages" placeholder="English (Native), Spanish (Fluent)"></textarea></label>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="tab-pane" data-pane="projects">
+      <div class="pane-head"><h3>Projects</h3><button class="btn-add" data-add="projects">+ Add</button></div>
+      <div class="repeater" id="projectsList"></div>
+    </section>
+
+    <!-- EXTRA -->
+    <section class="tab-pane" data-pane="extra">
+      <div class="pane-head"><h3>Certifications</h3><button class="btn-add" data-add="certifications">+ Add</button></div>
+      <div class="repeater" id="certificationsList"></div>
+      <div class="pane-head" style="margin-top:30px"><h3>Awards</h3><button class="btn-add" data-add="awards">+ Add</button></div>
+      <div class="repeater" id="awardsList"></div>
+      <h3 style="margin-top:30px">Interests</h3>
+      <label>Comma-separated<textarea rows="3" data-field="interests" placeholder="Photography, Hiking, Open source"></textarea></label>
+    </section>
+  </aside>
+
+  <!-- ============== PREVIEW PANEL ============== -->
+  <section class="preview-panel">
+    <div class="zoom-controls">
+      <button id="zoomOut">−</button>
+      <span id="zoomVal">100%</span>
+      <button id="zoomIn">+</button>
+    </div>
+    <div class="paper-wrap">
+      <div class="paper" id="paper">
+        <!-- The resume preview gets rendered here -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
